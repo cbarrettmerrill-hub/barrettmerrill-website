@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/books", "destination": "/sacred-gatherings", "permanent": true },
+    { "source": "/cart", "destination": "/", "permanent": true },
+    { "source": "/index", "destination": "/", "permanent": true }
+  ]
+}

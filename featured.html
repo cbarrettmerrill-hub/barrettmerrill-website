@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing | Barrett Merrill</title>
+  <meta name="description" content="Featured articles by Barrett Merrill on neighborliness, proximity, and community.">
+  <meta property="og:title" content="Writing | Barrett Merrill">
+  <meta property="og:description" content="Featured articles by Barrett Merrill on neighborliness, proximity, and community.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://barrettmerrill.com/featured">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="stripe" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="/">Barrett Merrill</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/about">About</a></li>
+        <li><a href="/sacred-gatherings">Sacred Gatherings</a></li>
+        <li><a href="/featured" aria-current="page">Writing</a></li>
+        <li><a href="/speaking">Speaking</a></li>
+        <li><a href="/favorites">Favorites</a></li>
+        <li><a href="/free-stuff">Free Stuff</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a class="btn" href="https://livingwholly.substack.com" target="_blank" rel="noopener">Subscribe</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap narrow">
+        <p class="label">Writing</p>
+        <h1>Featured articles</h1>
+        <p class="lede">A few pieces published here and there. For everything else, the newsletter is where I write most.</p>
+        <ul class="articles">
+          <li><a href="https://theremarkableordinary.substack.com/p/what-if-we-all-lived-next-door" target="_blank" rel="noopener"><div><h3>What If We All Lived Next Door?</h3><p class="where">Featured on The Remarkable Ordinary</p></div><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="https://livingwholly.substack.com/p/so-want-to-live-among-the-poor" target="_blank" rel="noopener"><div><h3>So&hellip; Want to Live Among the Poor?</h3><p class="where">Featured on Wholly</p></div><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="https://www.thrizer.com/post/how-healthy-is-your-practice-find-out-with-this-new-tool" target="_blank" rel="noopener"><div><h3>How Healthy Is Your Practice?</h3><p class="where">Featured on Thrizer</p></div><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="https://livingwholly.substack.com/p/so-want-to-be-neighbors" target="_blank" rel="noopener"><div><h3>So&hellip; Want To Be Neighbors?</h3><p class="where">Featured on Wholly</p></div><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        </ul>
+        <p style="margin-top:36px"><a class="btn ghost" href="https://livingwholly.substack.com" target="_blank" rel="noopener">Read more on Wholly</a></p>
+      </div>
+    </section>
+
+    <section class="alt newsletter">
+      <div class="wrap narrow">
+        <p class="label">Wholly, the newsletter</p>
+        <h2>Read things I write</h2>
+        <p class="lede" style="margin-top:16px">Essays on faith, neighborliness, the brain, and the long, slow work of living near your people. Free, in your inbox.</p>
+        <iframe class="substack-frame" src="https://livingwholly.substack.com/embed" title="Subscribe to Wholly on Substack" scrolling="no" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <a class="brand" href="/">Barrett Merrill</a>
+        <p>Writing about the good, beautiful, and true.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/sacred-gatherings">Sacred Gatherings</a></li>
+          <li><a href="/featured">Writing</a></li>
+          <li><a href="/favorites">Favorites</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/speaking">Book Barrett to speak</a></li>
+          <li><a href="https://livingwholly.substack.com" target="_blank" rel="noopener">Wholly on Substack</a></li>
+          <li><a href="https://liveproximate.com" target="_blank" rel="noopener">Proximate Communities</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">&copy; <span id="yr">2026</span> Barrett Merrill</div>
+  </footer>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <script>
+    const t = document.querySelector(".menu-toggle"), l = document.getElementById("nav-links");
+    t.addEventListener("click", () => { const o = l.classList.toggle("open"); t.setAttribute("aria-expanded", o); });
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

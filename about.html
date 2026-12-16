@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Barrett Merrill</title>
+  <meta name="description" content="Barrett Merrill is a writer, speaker, and marketing lead living in East Atlanta with his wife and two sons.">
+  <meta property="og:title" content="About | Barrett Merrill">
+  <meta property="og:description" content="Barrett Merrill is a writer, speaker, and marketing lead living in East Atlanta with his wife and two sons.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://barrettmerrill.com/about">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="stripe" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="/">Barrett Merrill</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/about" aria-current="page">About</a></li>
+        <li><a href="/sacred-gatherings">Sacred Gatherings</a></li>
+        <li><a href="/featured">Writing</a></li>
+        <li><a href="/speaking">Speaking</a></li>
+        <li><a href="/favorites">Favorites</a></li>
+        <li><a href="/free-stuff">Free Stuff</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a class="btn" href="https://livingwholly.substack.com" target="_blank" rel="noopener">Subscribe</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap split">
+        <div>
+          <p class="label">About</p>
+          <h1>Meet Barrett</h1>
+          <p class="lede">Writer, speaker, and marketing lead with a soft spot for theology, church history, neuroscience, and intentional community.</p>
+        </div>
+        <div class="photo portrait"><img src="/images/barrett-laughing.webp" alt="Barrett Merrill" width="1020" height="1360"></div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap narrow">
+        <p>I studied economics at Samford University, then spent several years living in intentional community in inner-city Birmingham. Those years changed how I read Scripture, how I think about the church, and what I believe a good life looks like.</p>
+        <p>Today I lead marketing at a mental health software company, and I write and speak on the side about faith, formation, and the practice of neighborliness. My first book, <a class="text-link" href="/sacred-gatherings"><i>Sacred Gatherings</i></a>, is a guide to the biblical feasts and festivals and how to celebrate them in community.</p>
+        <div class="photo wide" style="margin:40px 0"><img src="/images/sidewalk-chalk.webp" alt="Barrett and his son drawing with sidewalk chalk" width="2000" height="1328" loading="lazy"></div>
+        <p>My wife and I live with our two sons in a refugee resettlement neighborhood in East Atlanta, where we're learning, slowly and imperfectly, what it means to live near our people.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <p class="label">Work together</p>
+        <h2>How I can help</h2>
+        <div class="cards">
+          <div class="card"><h3>Writing</h3><p>Guest posts, essays, and co-authoring on faith, community, and formation.</p><a class="text-link" href="/contact?topic=writing">Get in touch</a></div>
+          <div class="card"><h3>Speaking</h3><p>Keynotes, panels, podcasts, and workshops for churches, conferences, and teams.</p><a class="text-link" href="/speaking">Speaking topics</a></div>
+          <div class="card"><h3>Coaching</h3><p>Team communication and shared vision, including 5 Voices coaching groups.</p><a class="text-link" href="/contact?topic=coaching">Get in touch</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt newsletter">
+      <div class="wrap narrow">
+        <p class="label">Wholly, the newsletter</p>
+        <h2>Read things I write</h2>
+        <p class="lede" style="margin-top:16px">Essays on faith, neighborliness, the brain, and the long, slow work of living near your people. Free, in your inbox.</p>
+        <iframe class="substack-frame" src="https://livingwholly.substack.com/embed" title="Subscribe to Wholly on Substack" scrolling="no" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <a class="brand" href="/">Barrett Merrill</a>
+        <p>Writing about the good, beautiful, and true.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/sacred-gatherings">Sacred Gatherings</a></li>
+          <li><a href="/featured">Writing</a></li>
+          <li><a href="/favorites">Favorites</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/speaking">Book Barrett to speak</a></li>
+          <li><a href="https://livingwholly.substack.com" target="_blank" rel="noopener">Wholly on Substack</a></li>
+          <li><a href="https://liveproximate.com" target="_blank" rel="noopener">Proximate Communities</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">&copy; <span id="yr">2026</span> Barrett Merrill</div>
+  </footer>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <script>
+    const t = document.querySelector(".menu-toggle"), l = document.getElementById("nav-links");
+    t.addEventListener("click", () => { const o = l.classList.toggle("open"); t.setAttribute("aria-expanded", o); });
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

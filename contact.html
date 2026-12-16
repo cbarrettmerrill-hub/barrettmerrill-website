@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Barrett Merrill</title>
+  <meta name="description" content="Get in touch with Barrett Merrill about speaking, writing, coaching, or Sacred Gatherings.">
+  <meta property="og:title" content="Contact | Barrett Merrill">
+  <meta property="og:description" content="Get in touch with Barrett Merrill about speaking, writing, coaching, or Sacred Gatherings.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://barrettmerrill.com/contact">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="stripe" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="/">Barrett Merrill</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/about">About</a></li>
+        <li><a href="/sacred-gatherings">Sacred Gatherings</a></li>
+        <li><a href="/featured">Writing</a></li>
+        <li><a href="/speaking">Speaking</a></li>
+        <li><a href="/favorites">Favorites</a></li>
+        <li><a href="/free-stuff">Free Stuff</a></li>
+        <li><a href="/contact" aria-current="page">Contact</a></li>
+        <li><a class="btn" href="https://livingwholly.substack.com" target="_blank" rel="noopener">Subscribe</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap split" style="align-items:start">
+        <div>
+          <p class="label">Contact</p>
+          <h1>Let's connect!</h1>
+          <p class="lede">Questions about the book, speaking, writing, or coaching, or just want to say hi? Send a note and I'll do my best to reply within a week.</p>
+          <div class="photo wide" style="margin-top:40px;max-width:440px"><img src="/images/barrett-headshot.webp" alt="Barrett Merrill" width="1600" height="1063"></div>
+        </div>
+        <div class="form-card">
+          <form id="contactForm" novalidate>
+            <div class="row">
+              <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            </div>
+            <div class="field">
+              <label for="topic">What's this about?</label>
+              <select id="topic" name="topic">
+                <option value="general">Just saying hi</option>
+                <option value="book">Sacred Gatherings</option>
+                <option value="speaking">Speaking</option>
+                <option value="writing">Writing</option>
+                <option value="coaching">Coaching</option>
+              </select>
+            </div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+            <label class="check"><input type="checkbox" name="subscribe_wholly"> Also send me Wholly, the newsletter.</label>
+            <input class="hp" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button class="btn" type="submit">Send message</button>
+          </form>
+          <div class="form-done" id="formDone" hidden>
+            <h3>Thanks, got it.</h3>
+            <p class="muted">I'll get back to you within a week.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <a class="brand" href="/">Barrett Merrill</a>
+        <p>Writing about the good, beautiful, and true.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/sacred-gatherings">Sacred Gatherings</a></li>
+          <li><a href="/featured">Writing</a></li>
+          <li><a href="/favorites">Favorites</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/speaking">Book Barrett to speak</a></li>
+          <li><a href="https://livingwholly.substack.com" target="_blank" rel="noopener">Wholly on Substack</a></li>
+          <li><a href="https://liveproximate.com" target="_blank" rel="noopener">Proximate Communities</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">&copy; <span id="yr">2026</span> Barrett Merrill</div>
+  </footer>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <script>
+    const t = document.querySelector(".menu-toggle"), l = document.getElementById("nav-links");
+    t.addEventListener("click", () => { const o = l.classList.toggle("open"); t.setAttribute("aria-expanded", o); });
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
+  <script>
+    // Set to the deployed Supabase edge function URL.
+    const ENDPOINT = "";
+    const form = document.getElementById("contactForm");
+    const err = document.getElementById("formError");
+    const t = new URLSearchParams(location.search).get("topic");
+    if (t && form.topic.querySelector(`option[value="${CSS.escape(t)}"]`)) form.topic.value = t;
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      err.hidden = true;
+      for (const i of form.querySelectorAll("[required]")) {
+        if (!i.value.trim() || (i.type === "email" && !/^\S+@\S+\.\S+$/.test(i.value))) {
+          err.textContent = "Please fill in your name, a valid email, and a message.";
+          err.hidden = false; i.focus(); return;
+        }
+      }
+      const btn = form.querySelector("button");
+      btn.disabled = true; btn.textContent = "Sending…";
+      try {
+        if (!ENDPOINT) throw new Error("not configured");
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: form.name.value.trim(), email: form.email.value.trim(),
+            topic: form.topic.value, message: form.message.value.trim(),
+            subscribe_wholly: form.subscribe_wholly.checked,
+            website_url: form.website_url.value
+          })
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.hidden = true;
+        document.getElementById("formDone").hidden = false;
+      } catch (_) {
+        err.textContent = "Sorry, that didn't send. Please try again in a moment.";
+        err.hidden = false;
+        btn.disabled = false; btn.textContent = "Send message";
+      }
+    });
+  </script>
+</body>
+</html>
